@@ -62,12 +62,11 @@ python visualization/visualize_ilqr_controller.py    # iLQR controller
 
 | Metric | iLQR | Neural Network |
 |--------|------|----------------|
-| **Inference time** | ~436 ms | ~1.3 ms |
-| **Speedup** | 1× | **323×** |
-| **Success rate** | 95-100% | ~52% |
-| **Training data** | - | 40k samples |
+| **Inference time** | ~285 ms | ~0.51 ms |
+| **Speedup** | 1× | **561×** |
+| **Training data** | - | 80k samples |
 
-**Conclusion:** NN achieves massive speedup but with reduced reliability. Good for non-critical applications where speed matters.
+**Conclusion:** NN achieves massive speedup but with reduced accuracy. Good for non-critical applications where speed matters.
 
 ---
 
@@ -147,19 +146,6 @@ u = u_norm * checkpoint['control_std'] + checkpoint['control_mean']
 **V1** (reference): Simpler implementation → Kept for comparison
 
 Both files are in `src/controllers/`, use V2 unless comparing approaches.
-
----
-
-## Key Findings
-
-1. **Massive speedup possible:** 323× faster with NN
-2. **Reliability tradeoff:** NN success rate ~52% vs iLQR ~100%
-3. **Data quality matters:** 41k good samples > 80k mediocre samples
-4. **Training variance:** Random seed can cause 5× performance variation
-5. **Extrapolation fails:** NN struggles outside training distribution
-
-**When to use NN:** Real-time applications where occasional failures are acceptable  
-**When to use iLQR:** High-reliability requirements, computational resources available
 
 ---
 
